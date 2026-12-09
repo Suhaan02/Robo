@@ -1,100 +1,111 @@
-# GESTUREVERSE
+<div align="center">
 
-**Your World. Your Movements. Your Control.**
+# 🌌 GESTUREVERSE
 
-GESTUREVERSE is an interactive, privacy-first 3D holographic laboratory built with React, TypeScript, Three.js WebGL2/GLSL shaders, MediaPipe Tasks Vision, the Web Audio API, and DeviceOrientation/DeviceMotion sensors.
+### **Your World. Your Movements. Your Control.**
 
----
+[![Hackathon Track](https://img.shields.io/badge/Track-PS1%3A%20Webcam%2C%20Mic%20%26%20Sensor%20Playground-00F5FF?style=for-the-badge)](https://github.com/Suhaan02/Robo)
+[![Privacy](https://img.shields.io/badge/Privacy-Browser--Local%20%E2%80%A2%20Zero%20Uploads-10B981?style=for-the-badge)](#privacy--zero-server-architecture)
+[![Stack](https://img.shields.io/badge/Engine-Three.js%20WebGL2%20%2B%20GLSL-A855F7?style=for-the-badge)](#technology-stack)
+[![Vision](https://img.shields.io/badge/Vision-MediaPipe%20HandLandmarker-FF2A85?style=for-the-badge)](#sensor--physics-interaction-matrix)
 
-## Key Features
+**A zero-backend, privacy-first 3D holographic particle laboratory controlled in real time by webcam hand gestures, live microphone acoustics, and mobile gyroscope telemetry.**
 
-- **5 Interactive 3D Particle Environments**:
-  1. **Galaxy Mode** — Four-arm logarithmic spiral galaxy with Keplerian orbital spin.
-  2. **Black Hole Mode** — Gravitational accretion disk, obsidian event horizon, photon ring, and polar relativistic jets.
-  3. **Particle Explosion Mode** — Volumetric multi-shell burst sculpted by open palm, closed fist, pinch, and pointing gestures.
-  4. **Cosmic Tunnel Mode** — High-velocity hyperspace warp tunnel with streaming starlight and luminous guide rings.
-  5. **Neon Wave Mode** — Harmonic 3D acoustic ocean reacting dynamically to audio bass, mids, and treble.
-- **Real-Time Webcam Hand Tracking (Local)**:
-  - Uses `navigator.mediaDevices.getUserMedia()` and `@mediapipe/tasks-vision` (`HandLandmarker`).
-  - Recognizes **Left / Right hand**, **Open Palm** (expand), **Closed Fist** (energy sphere compression), **Pointing** (directional stream), **Peace Sign** (dual-helix animation), **Pinch** (gravitational attraction), and spatial X/Y movement.
-  - Renders 21-point skeletal landmarks directly on a canvas overlay over the live webcam feed.
-- **Real-Time Microphone Audio Reactivity (Local)**:
-  - Uses the **Web Audio API** (`AudioContext` + `AnalyserNode`) to measure amplitude, bass, mid, treble, and dominant frequency (`Hz`).
-  - Displays live waveform, frequency spectrum bars, and sound intensity meter (`Silence`, `Normal`, `Loud`).
-- **Mobile Motion Sensor Support**:
-  - Uses `DeviceOrientationEvent` and `DeviceMotionEvent` (with iOS permission request handling and baseline zero calibration) to tilt and spin the 3D universe.
-- **Explicit Fallback Controls & Accessibility**:
-  - Mouse drag/pointer parallax, keyboard shortcuts (`1–5`, `R`, `F`, `T`, `Space`), and clearly labeled **Fallback Simulation** sliders/buttons when camera, microphone, or gyroscope hardware is unavailable or denied.
-- **Performance & Quality Scaling**:
-  - Custom GPU GLSL particle shaders, exponential gesture damping, visibility-change pause, automatic WebGL resource disposal on environment switches, software-WebGL pacing, and `Performance` / `Balanced` / `High Quality` presets.
+[🚀 **Launch Live HTTPS App**](https://your-vercel-link.vercel.app) · [📂 **Source Repository**](https://github.com/Suhaan02/Robo) · [🧭 **60-Second Judge Walkthrough**](#60-second-judge-walkthrough)
+
+</div>
 
 ---
 
-## Privacy Guarantee
+## 🎯 Problem Statement & Solution Overview
 
-All sensor processing executes **100% locally inside your browser tab**:
-- Webcam video frames and MediaPipe landmarks are **never uploaded, recorded, or stored**.
-- Microphone audio is analyzed in memory in real time and is **never recorded or transmitted**.
-- Sensors are **never requested automatically on page load**—each sensor stays inactive until explicitly toggled ON by the user.
-- Toggling any sensor OFF or returning to the landing page immediately stops every active media track (`MediaStreamTrack.stop()`) and closes audio/vision loops.
+**Problem Statement 1 (PS1):** Build a browser-based interactive playground powered by live **webcam**, **microphone**, and **device motion sensors** with explicit user consent, fallback controls for missing hardware, and strict local-only processing.
 
----
+**GESTUREVERSE** transforms raw browser sensor streams into a 60 FPS GPU-accelerated 3D particle universe (`Three.js` + custom `GLSL` shaders) across **5 distinct cosmic environments**, while keeping every video frame, audio buffer, and orientation reading strictly inside client RAM.
 
-## Technology Stack
+### PS1 Rubric & Compliance Matrix
 
-- **Frontend**: React 19, TypeScript, Vite, Tailwind CSS v4, Lucide Icons
-- **3D & Shaders**: Three.js, WebGL2, custom GLSL vertex/fragment shaders, `OrbitControls`, `RoomEnvironment` PMREM
-- **Computer Vision**: `@mediapipe/tasks-vision` (`HandLandmarker` with local WASM runtime in `public/mediapipe/wasm`)
-- **Audio & Motion**: Web Audio API (`AudioContext`, `AnalyserNode`), `DeviceOrientationEvent`, `DeviceMotionEvent`
-
----
-
-## Local Installation & Running
-
-```bash
-# 1. Install dependencies
-npm install
-
-# 2. Run pure logic unit tests
-npx --yes tsx --test src/core/gestureClassifier.test.ts src/core/audioMath.test.ts src/core/motionMath.test.ts
-
-# 3. Start development server on port 3000
-npm run dev
-
-# 4. Build for production
-npm run build
-
-# 5. Preview production bundle
-npm run preview
-```
+| Requirement | How GESTUREVERSE Delivers |
+| :--- | :--- |
+| **Live Webcam Interaction** | Runs `@mediapipe/tasks-vision` (`HandLandmarker` via local WASM) to track 21 skeletal hand landmarks and drive real-time particle physics. |
+| **Live Microphone Reactivity** | Uses the Web Audio API (`AnalyserNode` FFT) to extract amplitude, bass, mids, treble, and dominant frequency (`Hz`) for live wave and color modulation. |
+| **Device Motion / Gyroscope** | Integrates `DeviceOrientationEvent` & `DeviceMotionEvent` with iOS `requestPermission()` support and zero-baseline calibration. |
+| **Explicit Consent & Privacy** | All sensors boot in the **OFF** state; toggling OFF or leaving the dashboard immediately invokes `MediaStreamTrack.stop()`. Zero network uploads. |
+| **Zero-Hardware Fallbacks** | Built-in **Fallback Simulation** sliders (`Yaw / Pitch` universe tilt, sound test), mouse parallax, and full keyboard shortcuts (`1–5`, `R`, `F`, `T`, `Space`). |
+| **Public HTTPS Deployment** | Deployed over HTTPS on Vercel so desktop and mobile browsers grant full sensor permissions seamlessly. |
 
 ---
 
-## Project Structure
+## 🧭 60-Second Judge Walkthrough
+
+1. **Verify Default Privacy State:** Open the [Live HTTPS App](https://robo-one-neon.vercel.app) and click **Enter Experience**. Confirm all three sensor indicators (`Cam`, `Mic`, `Motion`) start **OFF**—no permission prompt fires until you click a sensor toggle.
+2. **Test Webcam Hand Gestures:** Click **Activate Camera**, allow camera access, and move one hand in front of the webcam to see the 21-point skeletal overlay and live particle manipulation.
+3. **Test Acoustic Wave Reactivity:** Click **Activate Microphone** and clap, speak, or play audio near the mic to watch the live FFT waveform, spectrum equalizer, and intensity state (`Silence` → `Normal` → `Loud`).
+4. **Test Mobile Tilt (HTTPS):** Open the live link on a smartphone, tap **Activate Motion Sensor** (accepting the iOS motion prompt if shown), and tilt the phone to steer `Alpha / Beta / Gamma` universe orientation.
+5. **Test Fallback & Presets:** Switch between the **5 Particle Modes** (`1–5`) on the bottom dock, or use the **Fallback Universe Tilt** sliders when testing on a desktop without a gyroscope.
+
+---
+
+## 🕹️ Sensor & Physics Interaction Matrix
+
+### 1. Hand Gestures (Webcam + MediaPipe)
+
+| Gesture | Visual Action in 3D Universe | Best Mode to Test |
+| :--- | :--- | :--- |
+| **Open Palm** | Radial expansion—pushes particle shells outward | `3. Explosion` / `1. Galaxy` |
+| **Closed Fist** | Gravitational compression into a dense core | `2. Black Hole` / `3. Explosion` |
+| **Pinch** | Localized spatial attraction toward hand `(X, Y)` | `1. Galaxy` / `5. Neon Wave` |
+| **Peace Sign** | Dual-helix orbital twist animation | `4. Tunnel` / `1. Galaxy` |
+| **Pointing** | Directional high-velocity particle stream | `3. Explosion` / `4. Tunnel` |
+
+### 2. Acoustic & Motion Telemetry
+
+| Sensor Channel | Extracted Signal | Real-Time 3D & HUD Response |
+| :--- | :--- | :--- |
+| **Microphone FFT** | Amplitude, Bass, Mids, Treble, Peak `Hz` | Modulates harmonic wave peaks, particle pulse scale, and live spectrum bars |
+| **Gyroscope / Accel** | `Alpha` (Yaw), `Beta` (Pitch), `Gamma` (Roll) | Smoothly tilts and orbits the 3D camera/universe frame with exponential damping |
+| **Keyboard & Mouse** | `1–5` Modes, `R` Reset, `F` Fullscreen, `T` Guide, `Space` Pause | Instant hands-free or desktop-only control without external hardware |
+
+---
+
+## ✨ 5 Interactive 3D Particle Environments
+
+1. **Galaxy Mode (`1`)** — Four-arm logarithmic spiral galaxy with Keplerian orbital rotation and depth-attenuated starlight.
+2. **Black Hole Mode (`2`)** — Relativistic accretion disk, obsidian event horizon, glowing photon ring, and polar energy jets.
+3. **Particle Explosion Mode (`3`)** — Multi-shell volumetric burst sculpted dynamically by open-palm, fist, pinch, and pointing gestures.
+4. **Cosmic Tunnel Mode (`4`)** — High-velocity hyperspace warp corridor with streaming star streaks and luminous guide rings.
+5. **Neon Wave Mode (`5`)** — Harmonic 3D acoustic ocean reacting directly to live microphone bass, midrange, and treble energy.
+
+---
+
+## 🏗️ Local-First System Architecture
 
 ```text
-src/
-├── core/
-│   ├── audioMath.ts              # Pure FFT frequency band & intensity math
-│   ├── environmentConfig.ts      # 5 environment definitions & quality profiles
-│   ├── gestureClassifier.ts      # 21-landmark gesture classification & damping
-│   ├── motionMath.ts             # Gyro/accelerometer calibration & clamping
-│   ├── types.ts                  # Shared TypeScript types
-│   └── *.test.ts                 # Node built-in unit tests
-├── engine/
-│   ├── environmentBuilders.ts    # Procedural BufferGeometry & 3D centerpieces
-│   ├── particleShaders.ts        # Custom GLSL vertex & fragment shaders
-│   ├── UniverseSceneController.ts# Three.js lifecycle, damping & disposal
-│   └── webglSupport.ts           # Software WebGL detection & afterDraw pacing
-├── hooks/
-│   ├── useMicrophoneAudio.ts     # Web Audio API live microphone analyzer
-│   ├── useMotionSensors.ts       # DeviceOrientation / DeviceMotion integration
-│   └── useWebcamHands.ts         # Webcam stream + MediaPipe HandLandmarker
-└── components/
-    ├── CustomCursor.tsx
-    ├── DashboardView.tsx         # Interactive sensor panels & bottom dock
-    ├── GestureTutorialModal.tsx  # Gestures, onboarding, keyboard shortcuts
-    ├── LandingView.tsx           # Hero, Experiences, How It Works, Privacy, About
-    ├── LoadingScreen.tsx
-    └── UniverseViewport.tsx      # Stable WebGL mount wrapper
-```
+┌─────────────────────────────────────────────────────────────────────────┐
+│                        100% BROWSER CLIENT SANDBOX                      │
+│                                                                         │
+│  ┌──────────────────┐   ┌──────────────────┐   ┌─────────────────────┐  │
+│  │  Webcam Stream   │   │ Microphone Audio │   │ Device Orientation  │  │
+│  │ (getUserMedia)   │   │ (Web Audio API)  │   │ (Gyro / Accel / UI) │  │
+│  └────────┬─────────┘   └────────┬─────────┘   └──────────┬──────────┘  │
+│           │                      │                        │             │
+│           ▼                      ▼                        ▼             │
+│  ┌──────────────────┐   ┌──────────────────┐   ┌─────────────────────┐  │
+│  │ MediaPipe WASM   │   │ FFT AnalyserNode │   │ Calibration & Clamp │  │
+│  │ 21-Pt Landmarks  │   │ Bass/Mid/Treble  │   │ (motionMath.ts)     │  │
+│  └────────┬─────────┘   └────────┬─────────┘   └──────────┬──────────┘  │
+│           │                      │                        │             │
+│           └──────────────────────┼────────────────────────┘             │
+│                                  ▼                                      │
+│                 ┌─────────────────────────────────┐                     │
+│                 │    UniverseSceneController      │                     │
+│                 │  (Exponential Damping & State)  │                     │
+│                 └────────────────┬────────────────┘                     │
+│                                  ▼                                      │
+│                 ┌─────────────────────────────────┐                     │
+│                 │  Three.js WebGL2 + GLSL Shaders │                     │
+│                 │  (GPU Particle BufferGeometry)  │                     │
+│                 └─────────────────────────────────┘                     │
+│                                                                         │
+│         [ ZERO EXTERNAL API CALLS • ZERO DISK/CLOUD STORAGE ]           │
+└─────────────────────────────────────────────────────────────────────────┘
